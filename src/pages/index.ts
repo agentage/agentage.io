@@ -3,7 +3,7 @@ import { siteFromDir, type PagesContext, type PagesSite } from '@agentage/extens
 const PROD_HOST = 'agentage.io';
 const NOINDEX = '<meta name="robots" content="noindex"/>';
 
-// Any host but the apex (next.agentage.io) is a copy: closed to crawlers, every page noindex.
+// Any host but the production apex is a copy: closed to crawlers, every page noindex.
 const noindex = (site: PagesSite): PagesSite =>
   Object.fromEntries([
     ...Object.entries(site).map(([path, entry]) =>
