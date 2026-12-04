@@ -127,4 +127,47 @@ describe('importWaitlist', () => {
     await expect(run(path)).rejects.toThrow('unknown waitlist columns: nickname');
     expect(await rows()).toHaveLength(1);
   });
+
+  it('writes the manifest with the ids that landed when a later insert fails', async () => {
+    const bad = ['not a time', ID(6), 'z@example.test', '\\N', '\\N', '\\N', '\\N'];
+    const path = file('fail', dump(HEADER, [OLD.a, bad]));
+    await expect(run(path)).rejects.toThrow();
+    const landed = await rows();
+    expect(landed.map((r) => r.email)).toEqual(['a@example.test', 'exists@example.test']);
+    expect(manifestOf(n).ids).toEqual([landed.find((r) => r.email === 'a@example.test')?.id]);
+  });
+
+  it('lets the table default fill created_at when the dump has NULL', async () => {
+    const nullTime = ['\\N', ID(7), 'n@example.test', '\\N', '\\N', '\\N', '\\N'];
+    await run(file('nulltime', dump(HEADER, [nullTime])));
+    const got = await rows();
+    expect(got.find((r) => r.email === 'n@example.test')?.created_at).toBeInstanceOf(Date);
+  });
+
+  it('keeps the earliest invited_at of a collapsed group on the kept row', async () => {
+    const early = ['2026-05-02 10:00:00+00', ID(8), 'c@example.test', '\\N', '\\N', '\\N', '\\N'];
+    const late = [
+      '2026-05-03 10:00:00+00',
+      ID(9),
+      'C@example.test',
+      '\\N',
+      '\\N',
+      '2026-05-09 08:00:00+00',
+      '\\N',
+    ];
+    await run(file('invite', dump(HEADER, [early, late])));
+    const kept = (await rows()).find((r) => r.email === 'c@example.test');
+    expect(kept?.invited_at).toEqual(new Date('2026-05-09T08:00:00Z'));
+  });
+
+  it('refuses to run when the manifest path already exists', async () => {
+    const path = file('again', dump(HEADER, [OLD.a]));
+    const manifestPath = join(dir, `taken-${n}.json`);
+    writeFileSync(manifestPath, '{"table":"subscribers","ids":["keep-me"]}\n');
+    await expect(
+      importWaitlist({ store: ctx.store, dumpPath: path, manifestPath })
+    ).rejects.toThrow('refusing to overwrite');
+    expect(readFileSync(manifestPath, 'utf8')).toContain('keep-me');
+    expect(await rows()).toHaveLength(1);
+  });
 });

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { type Store } from '@agentage/extension';
 import { type DumpRow, normalizeEmail, parseWaitlistDump, timeOf } from './waitlist-dump.js';
 
@@ -33,6 +33,7 @@ const assertColumns = (columns: string[]) => {
 };
 
 // Groups by the normalized email; the earliest created_at is kept, the rest are listed.
+// The kept row takes the earliest invited_at of its group, so a later invitation is not lost.
 const pickRows = (rows: DumpRow[]) => {
   const groups = new Map<string, DumpRow[]>();
   const skipped: string[] = [];
@@ -47,16 +48,16 @@ const pickRows = (rows: DumpRow[]) => {
   const keep: DumpRow[] = [];
   const collapsed: Collapsed[] = [];
   for (const [email, group] of groups) {
-    const [first, ...rest] = group.toSorted(
-      (a, b) => timeOf(a['created_at']) - timeOf(b['created_at'])
-    );
+    const sorted = group.toSorted((a, b) => timeOf(a['created_at']) - timeOf(b['created_at']));
+    const first = sorted[0];
     if (!first) continue;
-    keep.push(first);
-    if (rest.length > 0) {
+    const invited = sorted.find((r) => r['invited_at'] != null)?.['invited_at'] ?? null;
+    keep.push({ ...first, invited_at: invited });
+    if (sorted.length > 1) {
       collapsed.push({
         email,
         kept: String(first['id']),
-        dropped: rest.map((r) => String(r['id'])),
+        dropped: sorted.slice(1).map((r) => String(r['id'])),
       });
     }
   }
@@ -84,6 +85,10 @@ export const importWaitlist = async (options: {
 }): Promise<ImportReport> => {
   const dump = parseWaitlistDump(readFileSync(options.dumpPath, 'utf8'));
   assertColumns(dump.columns);
+  // A second run would erase the ids of the first, so a run never reuses a manifest path.
+  if (existsSync(options.manifestPath)) {
+    throw new Error(`manifest already exists, refusing to overwrite: ${options.manifestPath}`);
+  }
   const { keep, collapsed, skipped } = pickRows(dump.rows);
   const report: ImportReport = { inserted: [], refused: [], collapsed, skipped };
   try {
