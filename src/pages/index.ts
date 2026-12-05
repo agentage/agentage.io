@@ -14,11 +14,13 @@ const noindex = (site: PagesSite): PagesSite =>
     ['/robots.txt', 'User-agent: *\nDisallow: /\n'],
   ]);
 
+const cli = { redirect: 'https://github.com/agentage/cli#readme' };
+
 // Docs live on docs.<host>; the apex answers its old /docs paths with a 308 there, as prod.
 const docs = (origin: string): PagesSite => {
   const { protocol, host } = new URL(origin);
   const to = { redirect: `${protocol}//docs.${host}/` };
-  return { '/docs': to, '/docs/*': to };
+  return { '/docs': to, '/docs/*': to, '/cli': cli };
 };
 
 // The static export of site/ (npm run build); the kit swaps the host token for this origin.
