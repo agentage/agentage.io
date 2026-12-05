@@ -39,8 +39,8 @@
   <text x="1048" y="218" text-anchor="middle" font-size="12.5" fill="#9aa4b2">tag root@&lt;version></text>
   <text x="1048" y="242" text-anchor="middle" font-size="12" fill="#8b949e">images on the release</text>
   <rect x="1178" y="150" width="170" height="120" rx="13" fill="#11161f" stroke="#2a3140" stroke-width="1"/>
-  <text x="1263" y="192" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.5" fill="#b48eff">NEXT</text>
-  <text x="1263" y="218" text-anchor="middle" font-size="12.5" fill="#9aa4b2">next.agentage.io</text>
+  <text x="1263" y="192" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.5" fill="#b48eff">LIVE</text>
+  <text x="1263" y="218" text-anchor="middle" font-size="12.5" fill="#9aa4b2">agentage.io</text>
   <text x="1263" y="242" text-anchor="middle" font-size="12" fill="#8b949e">runs it after a PR</text>
   
   <line x1="918" y1="210" x2="963" y2="210" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arrow)"/>

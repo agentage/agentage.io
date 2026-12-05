@@ -19,10 +19,6 @@ const PAGES: DocPage[] = [
   troubleshootDoc,
 ];
 
-const BY_SLUG = new Map(PAGES.map((p) => [p.slug, p]));
-
-export const getDoc = (slug: string): DocPage | undefined => BY_SLUG.get(slug);
-
 /** Slugs for non-index pages, for generateStaticParams on /[slug]. */
 export const docSlugs = (): string[] => PAGES.map((p) => p.slug).filter((s) => s !== '');
 

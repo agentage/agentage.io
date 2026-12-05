@@ -49,12 +49,6 @@ export const links = (siteFqdn?: string): Links => {
   };
 };
 
-/** Dedicated docs hostname, or undefined locally where docs stay under <site>/docs. */
-export const docsHost = (siteFqdn?: string): string | undefined => {
-  const host = normalize(siteFqdn);
-  return isLocal(host) ? undefined : `docs.${host}`;
-};
-
 /** The bare apex is production; a `dev.` prefix or localhost is development. */
 export const environment = (siteFqdn?: string): Env => {
   const host = normalize(siteFqdn);

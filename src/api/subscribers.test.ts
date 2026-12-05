@@ -65,7 +65,7 @@ describe('POST /api/root/subscribers', () => {
     expect(await rows()).toEqual([]);
   });
 
-  it('refuses a stored address that is not trimmed and lower-cased, as the cutover import would write', async () => {
+  it('refuses a stored address that is not trimmed and lower-cased', async () => {
     const insert = s.ctx.store.query(
       `insert into subscribers (email) values ('Mixed@Example.com')`
     );
