@@ -1,6 +1,6 @@
 # agentage.io
 
-![agentage.io: a blog post in site/src/content/blog, a merge releases root@version, a release alone does not change next: a pull request that changes one line installs it](https://github.com/agentage/agentage.io/raw/master/docs/banner.svg)
+![agentage.io: a blog post in site/src/content/blog, a merge releases root@version, a release alone does not change the live site: a pull request that changes one line installs it](https://github.com/agentage/agentage.io/raw/master/docs/banner.svg)
 
 The public site of agentage. Visitors read the blog and join the waitlist. Clients and MCP registries read its discovery documents. The site runs in production at agentage.io. It is one extension with the id `root`; its package `@agentage/extension-root` is private and never goes to npm.
 

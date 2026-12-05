@@ -1,4 +1,4 @@
-import type { DocBlock, DocNavItem, DocPage } from '../types';
+import type { DocBlock, DocPage } from '../types';
 import {
   CHATGPT_CONNECTORS_URL,
   CLAUDE_ADD_URL,
@@ -158,10 +158,6 @@ export const clientDocs: DocPage[] = CLIENTS.map((c) => ({
     },
   ],
 }));
-
-/** Sidebar leaves nested under the "Connect a client" item. */
-export const clientNavItems: DocNavItem[] = CLIENTS.map((c) => ({ label: c.nav, slug: c.slug }));
-
 /** Markdown list of client links, for the MCP server hub page. */
 export const clientLinksMd: string = CLIENTS.map(
   (c) => `- [${c.title}](${clientHref(c.slug)})`

@@ -18,9 +18,6 @@ export const MCP_AUTH_NOTE =
 // --- CLI (@agentage/cli) --------------------------------------------------
 // Single source of truth for the CLI facts documented at /docs/cli.
 export const CLI_PACKAGE = '@agentage/cli';
-export const CLI_INSTALL_COMMAND = `npm install -g ${CLI_PACKAGE}`;
-// One-line remote installer (serves public/install.sh) - the primary install path.
-export const INSTALL_SCRIPT_COMMAND = 'curl -fsSL https://agentage.io/install.sh | bash';
 
 // One-line positioning, shared by the docs page header + the markdown mirrors. Leads with
 // the differentiator: cross-vendor (names the clients) + files-first ownership.
@@ -89,8 +86,6 @@ export const CLAUDE_CODE_MCP_JSON = `{
   }
 }`;
 
-export const CLAUDE_CONNECTORS_URL =
-  'https://claude.ai/customize/connectors?modal=add-custom-connector';
 export const CHATGPT_CONNECTORS_URL = 'https://chatgpt.com/#settings/Connectors';
 
 export const VSCODE_MCP_JSON = `{

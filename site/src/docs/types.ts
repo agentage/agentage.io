@@ -106,10 +106,3 @@ export interface DocNavItem {
   /** Start the nested list collapsed (long or secondary lists). */
   defaultCollapsed?: boolean;
 }
-
-export interface DocNavGroup {
-  title: string;
-  items: DocNavItem[];
-  /** Start the group collapsed (secondary areas). */
-  defaultCollapsed?: boolean;
-}
