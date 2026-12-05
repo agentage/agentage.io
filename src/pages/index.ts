@@ -14,7 +14,7 @@ const noindex = (site: PagesSite): PagesSite =>
     ['/robots.txt', 'User-agent: *\nDisallow: /\n'],
   ]);
 
-const cli = { redirect: 'https://github.com/agentage/cli#readme' };
+const cli = { redirect: 'https://github.com/agentage/cli' };
 
 // Docs live on docs.<host>; the apex answers its old /docs paths with a 308 there, as prod.
 const docs = (origin: string): PagesSite => {

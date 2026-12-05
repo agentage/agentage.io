@@ -62,7 +62,7 @@ describe('the pages site', () => {
   });
 
   it('sends /cli to the cli readme, not back to the docs host', () => {
-    const to = { redirect: 'https://github.com/agentage/cli#readme' };
+    const to = { redirect: 'https://github.com/agentage/cli' };
     expect(prod['/cli']).toEqual(to);
   });
 
