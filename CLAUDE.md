@@ -40,7 +40,7 @@ Read the file named here before you read `src/`.
 - After a route change run `npm run build`, `npx agentage extension check --write`, then `npm run format`. `check` compares `openapi.json` with the code.
 - Do not move a `root@*` tag. Do not publish or release from a laptop: a merge to master is the release.
 - UI (an `app`, `ui` or `pages` part) is built from `@agentage/components`. Look in the catalog
-  first: <https://components.next.agentage.io>. Compose from its components and pattern pages
+  first: <https://components.agentage.io>. Compose from its components and pattern pages
   before you write local UI. Fix a missing or wrong component with a pull request in
   `agentage/components`, not with a local copy, and say the gap in the reply. Do not use
   `@agentage/design-system` in new work. A prototype or an HTML draft uses the same tokens and
@@ -48,9 +48,9 @@ Read the file named here before you read `src/`.
 
 ## The site
 
-- `site/` is copied from agentage/landing and patched for static export. It has its own `package.json` and lockfile. Dependabot covers `/` and `/site`.
+- `site/` began as a copy of agentage/landing (archived) and is patched for static export. It has its own `package.json` and lockfile. Dependabot covers `/` and `/site`.
 - `npm run build` runs `scripts/export-site.mjs`: `next build` with the host token `site-fqdn.sentinel.invalid`, then `out/` to `dist/pages/site/`, and `blog-md/<slug>` to `blog/<slug>.md`. It drops the baked `mcp-registry-auth`, because the api part serves it. The kit swaps the token for the deployment host at start.
-- A content change goes into agentage/landing and into `site/` on the same day. The parity run in agentage/e2e compares this site with the live agentage.io and shows a miss.
+- A content change goes into `site/` only; the landing repo is archived.
 - `site/` still uses `@agentage/design-system` ^0.20.1 (`site/package.json`, `site/src/app/globals.css`). It stays there by decision of the owner (2026-11-28): an accepted exception. New UI outside `site/` still follows the rule above.
 
 ## Commands that prove a change
@@ -65,7 +65,7 @@ CI (`.github/workflows/ci.yml`) runs the same two steps. Its `local` job then ru
 
 ## After a release
 
-- The release makes `root@<version>` with its images and record. It does not change next. A pull request in the apphosts repo (private) changes the `root` line of `root/installation.json`; the `root` row has no `track`, so a person or an agent makes it by hand. The merge of that pull request starts the estate deploy.
-- That deploy applies the stacks, checks each part's `/health`, then runs `npm run e2e -- root gate next`.
+- The release makes `root@<version>` with its images and record. It does not change the live site. A pull request in the apphosts repo (private) changes the `root` line of `root/installation.json`; the `root` row has no `track`, so a person or an agent makes it by hand. The merge of that pull request starts the estate deploy.
+- That deploy applies the stacks, checks each part's `/health`, then runs `npm run e2e -- root gate next` (the e2e target name `next` now runs against the production site).
 - Read a red deploy on the Actions tab of agentage/estate. It names the part and the check. Search the part's logs for the request's `agcid`.
 - A kit minor reaches this repo through the Friday Dependabot group PR. Merge it when CI is green.

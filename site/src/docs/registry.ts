@@ -4,7 +4,6 @@ import { mcpServerDoc } from './content/mcp-server';
 import { connectDoc } from './content/connect';
 import { clientDocs } from './content/clients';
 import { promptExamplesDoc } from './content/prompt-examples';
-import { restApiDoc } from './content/rest-api';
 import { mcpToolsDoc } from './content/mcp-tools';
 import { troubleshootDoc } from './content/troubleshoot';
 
@@ -16,7 +15,6 @@ const PAGES: DocPage[] = [
   connectDoc,
   ...clientDocs,
   promptExamplesDoc,
-  restApiDoc,
   mcpToolsDoc,
   troubleshootDoc,
 ];

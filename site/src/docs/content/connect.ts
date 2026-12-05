@@ -54,7 +54,7 @@ export const connectDoc: DocPage = {
             },
             {
               title: 'Verify',
-              body: 'Ask the agent to write a note and read it back (`memory__write` then `memory__read`). The same account in every client shares one memory.',
+              body: 'Ask the agent to write a note and read it back (`memory_write` then `memory_read`). The same account in every client shares one memory.',
             },
           ],
         },
@@ -105,7 +105,7 @@ export const connectDoc: DocPage = {
         {
           type: 'callout',
           variant: 'info',
-          md: 'Once connected, every agent gets the same six `memory__*` tools (search / read / list / write / edit / delete). See the [MCP server](/docs/mcp-server) page for the full tool reference and limitations.',
+          md: 'Once connected, every agent gets the same six `memory_*` tools (search / read / list / write / edit / delete). See the [MCP server](/docs/mcp-server) page for the full tool reference and limitations.',
         },
       ],
     },

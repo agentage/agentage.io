@@ -14,14 +14,14 @@ export const MCP_TOOL_GROUPS: ToolGroup[] = [
     group: 'Read',
     items: [
       {
-        name: 'memory__search',
+        name: 'memory_search',
         verb: 'search',
         color: 'read',
-        summary: summaryOf('memory__search'),
+        summary: summaryOf('memory_search'),
         description:
           'Find memories by literal text, ranked by match count. Matches the query as one case-insensitive substring across titles, bodies, and tags - not semantic, not tokenized - so search a single keyword, not a phrase. Returns path + snippet + score, never full bodies.',
         behavior:
-          'Returns ranked paths and snippets only, never full bodies; score is the match count, not a relevance percent. To browse the folder tree instead, use memory__list.',
+          'Returns ranked paths and snippets only, never full bodies; score is the match count, not a relevance percent. To browse the folder tree instead, use memory_list.',
         args: [
           {
             name: 'query',
@@ -73,12 +73,12 @@ export const MCP_TOOL_GROUPS: ToolGroup[] = [
 }`,
       },
       {
-        name: 'memory__read',
+        name: 'memory_read',
         verb: 'read',
         color: 'read',
-        summary: summaryOf('memory__read'),
+        summary: summaryOf('memory_read'),
         description:
-          'Read one memory by its exact path: returns full frontmatter, markdown body, tags, and last-updated timestamp. Use a path from memory__search / memory__list, a prior write, or the user - do not guess one from a title.',
+          'Read one memory by its exact path: returns full frontmatter, markdown body, tags, and last-updated timestamp. Use a path from memory_search / memory_list, a prior write, or the user - do not guess one from a title.',
         args: [
           {
             name: 'path',
@@ -100,14 +100,14 @@ export const MCP_TOOL_GROUPS: ToolGroup[] = [
 }`,
       },
       {
-        name: 'memory__list',
+        name: 'memory_list',
         verb: 'list',
         color: 'read',
-        summary: summaryOf('memory__list'),
+        summary: summaryOf('memory_list'),
         description:
           'Browse the memory as a folder tree: files and subfolders under a folder, two levels deep by default, with per-folder file counts. No bodies, no ranking.',
         behavior:
-          'A folder tree two levels deep with recursive file counts; folders over the per-folder entry limit are flagged truncated and not expanded - call memory__list again with that folder to see inside.',
+          'A folder tree two levels deep with recursive file counts; folders over the per-folder entry limit are flagged truncated and not expanded - call memory_list again with that folder to see inside.',
         args: [
           {
             name: 'folder',
@@ -165,14 +165,14 @@ export const MCP_TOOL_GROUPS: ToolGroup[] = [
     group: 'Write',
     items: [
       {
-        name: 'memory__write',
+        name: 'memory_write',
         verb: 'write',
         color: 'write',
-        summary: summaryOf('memory__write'),
+        summary: summaryOf('memory_write'),
         description:
           "This is the user's persistent memory - save durable facts, notes, preferences, and decisions here. Creates a new memory or fully overwrites the one at path, replacing the entire body and frontmatter.",
         behavior:
-          'Idempotent full replace - overwrites the whole body and frontmatter. To change only part of an existing memory, use memory__edit.',
+          'Idempotent full replace - overwrites the whole body and frontmatter. To change only part of an existing memory, use memory_edit.',
         args: [
           {
             name: 'path',
@@ -204,14 +204,14 @@ export const MCP_TOOL_GROUPS: ToolGroup[] = [
         result: `{ "path": "projects/acme/stack.md", "updated": "2026-07-06T08:00:00+00:00" }`,
       },
       {
-        name: 'memory__edit',
+        name: 'memory_edit',
         verb: 'edit',
         color: 'edit',
-        summary: summaryOf('memory__edit'),
+        summary: summaryOf('memory_edit'),
         description:
-          'Amend an existing memory in place. mode=str_replace swaps one exact text match without resending the note; append adds to the end; replace overwrites the whole body; frontmatter always shallow-merges. Fails not-found if the path does not exist - use memory__write to create.',
+          'Amend an existing memory in place. mode=str_replace swaps one exact text match without resending the note; append adds to the end; replace overwrites the whole body; frontmatter always shallow-merges. Fails not-found if the path does not exist - use memory_write to create.',
         behavior:
-          'Frontmatter shallow-merges top-level keys (nested values replaced wholesale) and a key cannot be removed via edit - use memory__write to fully replace.',
+          'Frontmatter shallow-merges top-level keys (nested values replaced wholesale) and a key cannot be removed via edit - use memory_write to fully replace.',
         args: [
           {
             name: 'path',
@@ -263,12 +263,12 @@ export const MCP_TOOL_GROUPS: ToolGroup[] = [
         result: `{ "path": "projects/acme/stack.md", "updated": "2026-07-06T08:01:00+00:00" }`,
       },
       {
-        name: 'memory__delete',
+        name: 'memory_delete',
         verb: 'delete',
         color: 'delete',
-        summary: summaryOf('memory__delete'),
+        summary: summaryOf('memory_delete'),
         description:
-          'Soft-delete (forget) a memory by path. Returns not-found if the path does not exist. To remove only part of a memory, use memory__edit.',
+          'Soft-delete (forget) a memory by path. Returns not-found if the path does not exist. To remove only part of a memory, use memory_edit.',
         behavior:
           'Recoverable soft-delete - the memory is tombstoned in git history, not destroyed.',
         args: [

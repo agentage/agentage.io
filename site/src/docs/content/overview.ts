@@ -54,7 +54,7 @@ export const overviewDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Everything you connect ends up reading and writing the same store. Your AI tools go through the **MCP server**, scripts use the **REST API**, and your files stay in reach through git-powered **sync**:',
+          md: 'Everything you connect ends up reading and writing the same store. Your AI tools go through the **MCP server**, and your files stay in reach through git-powered **sync**:',
         },
         {
           type: 'diagram',
@@ -63,7 +63,7 @@ export const overviewDoc: DocPage = {
           type: 'callout',
           variant: 'success',
           title: 'Next: connect the MCP server',
-          md: 'Head to the **[MCP server](/docs/mcp-server)** page for the endpoint and one-click client setup, the **[MCP tools](/docs/mcp-tools)** reference for the six tool contracts, or the **[REST API](/docs/rest-api)** for the HTTP surface.',
+          md: 'Head to the **[MCP server](/docs/mcp-server)** page for the endpoint and one-click client setup, the **[MCP tools](/docs/mcp-tools)** reference for the six tool contracts.',
         },
       ],
     },

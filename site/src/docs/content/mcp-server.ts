@@ -15,7 +15,7 @@ export const mcpServerDoc: DocPage = {
     'Streamable HTTP MCP',
     'OAuth 2.1 MCP',
     'memory tools',
-    'memory__search',
+    'memory_search',
   ],
   sections: [
     {
@@ -85,15 +85,15 @@ export const mcpServerDoc: DocPage = {
           steps: [
             {
               title: 'Search and read',
-              body: '_"Search my memory for postgres and read the top result."_ → ranks notes by match count, then returns the top note in full. (`memory__search → memory__read`)',
+              body: '_"Search my memory for postgres and read the top result."_ → ranks notes by match count, then returns the top note in full. (`memory_search → memory_read`)',
             },
             {
               title: 'Write a note',
-              body: '_"Save a note at projects/acme/stack.md: we use Postgres for full-text search."_ → creates the note; readable from every AI on the same account. (`memory__write`)',
+              body: '_"Save a note at projects/acme/stack.md: we use Postgres for full-text search."_ → creates the note; readable from every AI on the same account. (`memory_write`)',
             },
             {
               title: 'List and tag',
-              body: '_"List everything under projects/ and tag the roadmap note as launched."_ → shows the folder tree, then merges a tag into the note frontmatter. (`memory__list → memory__edit`)',
+              body: '_"List everything under projects/ and tag the roadmap note as launched."_ → shows the folder tree, then merges a tag into the note frontmatter. (`memory_list → memory_edit`)',
             },
           ],
         },

@@ -9,19 +9,18 @@ export type Env = 'development' | 'production';
 
 // Local-dev ports (localhost has no subdomains, so services split by port).
 const SITE_PORT = 3000;
-const API_PORT = 3001;
-const DASHBOARD_PORT = 3002;
 
 export interface Links {
   /** apex / landing origin - https://agentage.io */
   site: string;
-  /** dashboard host - https://dashboard.agentage.io */
+  /** memory dashboard - https://platform.agentage.io/memory */
   dashboard: string;
-  /** backend API base - https://api.agentage.io/api */
-  api: string;
   /** docs base - https://docs.agentage.io (local dev has no subdomains: <site>/docs) */
   docs: string;
 }
+
+// One dashboard for every site host; it is not derived from the FQDN.
+const DASHBOARD_URL = 'https://platform.agentage.io/memory';
 
 const normalize = (fqdn?: string): string =>
   (fqdn ?? '')
@@ -39,15 +38,13 @@ export const links = (siteFqdn?: string): Links => {
   if (isLocal(host)) {
     return {
       site: `http://localhost:${SITE_PORT}`,
-      dashboard: `http://localhost:${DASHBOARD_PORT}`,
-      api: `http://localhost:${API_PORT}/api`,
+      dashboard: DASHBOARD_URL,
       docs: `http://localhost:${SITE_PORT}/docs`,
     };
   }
   return {
     site: `https://${host}`,
-    dashboard: `https://dashboard.${host}`,
-    api: `https://api.${host}/api`,
+    dashboard: DASHBOARD_URL,
     docs: `https://docs.${host}`,
   };
 };

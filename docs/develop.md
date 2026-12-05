@@ -21,4 +21,4 @@ Step 3 of "Run it locally" is `npx agentage extension up --docker`. It builds th
 ## Words
 
 - **Gate**: the end-to-end suite in agentage/e2e (private) that runs against a running copy.
-- **next**: the staging environment at `next.agentage.io`.
+- **next**: the estate name in the e2e target and deploy names. The site itself runs at `agentage.io`.

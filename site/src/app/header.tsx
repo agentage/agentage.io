@@ -8,7 +8,7 @@ import { GITHUB_URL, DASHBOARD_URL, CATALOG_URL, DOCS_URL } from '../lib/site';
 import { AccountMenu } from './account-menu';
 
 // `hard`: render a plain <a> so the browser does a full-page navigation. The
-// dashboard lives on its own host (dashboard.<fqdn>); a Next <Link> would try to
+// dashboard lives on the platform host; a Next <Link> would try to
 // soft-navigate within the landing.
 const navLinks: { label: string; href: string; hard?: boolean }[] = [
   { label: 'Home', href: '/' },
@@ -21,7 +21,7 @@ const navLinks: { label: string; href: string; hard?: boolean }[] = [
 
 const navState = (href: string, hard: boolean | undefined, pathname: string) => ({
   isActive: href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`),
-  // `hard` links (e.g. Dashboard on its own subdomain) navigate in the current
+  // `hard` links (e.g. Dashboard on the platform host) navigate in the current
   // window; only non-hard external links open a new tab.
   isExternal: href.startsWith('http') && !hard,
 });

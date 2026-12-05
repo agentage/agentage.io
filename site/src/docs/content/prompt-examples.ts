@@ -21,7 +21,7 @@ export const promptExamplesDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Every prompt below assumes your client is connected - see [Connect a client](/docs/connect). Paste one into Claude, Cursor, ChatGPT, or any other connected client and it calls the matching `memory__*` tool for you; you never name a tool yourself.',
+          md: 'Every prompt below assumes your client is connected - see [Connect a client](/docs/connect). Paste one into Claude, Cursor, ChatGPT, or any other connected client and it calls the matching `memory_*` tool for you; you never name a tool yourself.',
         },
         {
           type: 'callout',
@@ -47,11 +47,11 @@ export const promptExamplesDoc: DocPage = {
             'data is already in Postgres and the extra service was not worth the operational',
             "cost. Include today's date and the two options we rejected.",
           ].join('\n'),
-          caption: 'Creates the note with memory__write.',
+          caption: 'Creates the note with memory_write.',
         },
         {
           type: 'p',
-          md: 'When the note already exists, ask for an append instead of a rewrite - `memory__write` replaces a note in full, `memory__edit` changes only what you point at.',
+          md: 'When the note already exists, ask for an append instead of a rewrite - `memory_write` replaces a note in full, `memory_edit` changes only what you point at.',
         },
         {
           type: 'code',
@@ -61,7 +61,7 @@ export const promptExamplesDoc: DocPage = {
             'endpoint until the mobile app ships, then removing it. Leave the existing entries',
             'untouched.',
           ].join('\n'),
-          caption: 'Appends with memory__edit.',
+          caption: 'Appends with memory_edit.',
         },
       ],
     },
@@ -80,7 +80,7 @@ export const promptExamplesDoc: DocPage = {
             'Search my memory for "acme" and read the most relevant notes. Before we start,',
             'summarize: what we decided, what is still open, and what I was working on last.',
           ].join('\n'),
-          caption: 'memory__search ranks the paths, then memory__read pulls the full notes.',
+          caption: 'memory_search ranks the paths, then memory_read pulls the full notes.',
         },
         {
           type: 'p',
@@ -93,7 +93,7 @@ export const promptExamplesDoc: DocPage = {
             'List what is under projects/billing/ in my memory, read the notes that look',
             'relevant to the invoice rewrite, and give me the current state in five bullets.',
           ].join('\n'),
-          caption: 'memory__list walks the folder tree, then memory__read.',
+          caption: 'memory_list walks the folder tree, then memory_read.',
         },
       ],
     },
@@ -113,18 +113,18 @@ export const promptExamplesDoc: DocPage = {
             'from a keyword index to Postgres full-text search last week. Change only that',
             'section and leave the rest of the note as it is.',
           ].join('\n'),
-          caption: 'memory__read to see the current text, then memory__edit for the passage.',
+          caption: 'memory_read to see the current text, then memory_edit for the passage.',
         },
         {
           type: 'code',
           language: 'text',
           code: 'Mark projects/acme/roadmap.md as launched in its frontmatter and leave the body alone.',
-          caption: 'memory__edit shallow-merges top-level frontmatter keys.',
+          caption: 'memory_edit shallow-merges top-level frontmatter keys.',
         },
         {
           type: 'callout',
           variant: 'info',
-          md: 'If a note has drifted so far that patching it is fiddly, say so: "rewrite projects/acme/stack.md from scratch based on what we just discussed" replaces it in full with `memory__write`. The previous version stays in history.',
+          md: 'If a note has drifted so far that patching it is fiddly, say so: "rewrite projects/acme/stack.md from scratch based on what we just discussed" replaces it in full with `memory_write`. The previous version stays in history.',
         },
       ],
     },
@@ -144,7 +144,7 @@ export const promptExamplesDoc: DocPage = {
             'duplicated or out of date. Give me a table of note, what is stale about it, and',
             'what you would do. Do not change anything yet.',
           ].join('\n'),
-          caption: 'memory__list plus memory__read - a read-only audit.',
+          caption: 'memory_list plus memory_read - a read-only audit.',
         },
         {
           type: 'code',
@@ -154,7 +154,7 @@ export const promptExamplesDoc: DocPage = {
             'write it to the new path, then delete the old one. Show me the plan before you',
             'run it.',
           ].join('\n'),
-          caption: 'memory__read, memory__write, then memory__delete.',
+          caption: 'memory_read, memory_write, then memory_delete.',
         },
         {
           type: 'callout',
@@ -211,8 +211,8 @@ export const promptExamplesDoc: DocPage = {
           code: [
             '## Memory',
             '',
-            'You have Agentage Memory connected over MCP: `memory__search`, `memory__read`,',
-            '`memory__write`, `memory__edit`, `memory__list`, `memory__delete`.',
+            'You have Agentage Memory connected over MCP: `memory_search`, `memory_read`,',
+            '`memory_write`, `memory_edit`, `memory_list`, `memory_delete`.',
             '',
             '- Before answering anything about this project, search memory for the project',
             '  name and read the top hits. Say what you found before you start.',
