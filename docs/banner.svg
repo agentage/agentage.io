@@ -47,5 +47,5 @@
   <text x="940.5" y="200" text-anchor="middle" font-size="10.5" fill="#8b949e">merge</text>
   <line x1="1133" y1="210" x2="1178" y2="210" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arrow)"/>
   <text x="1155.5" y="200" text-anchor="middle" font-size="10.5" fill="#F59E0B">PR</text>
-  <text x="700" y="392" text-anchor="middle" font-size="13" fill="#8b949e">a release alone does not change the live staging site: a pull request that changes one line installs it</text>
+  <text x="700" y="392" text-anchor="middle" font-size="13" fill="#8b949e">a release alone does not change the live site: a pull request that changes one line installs it</text>
 </svg>
