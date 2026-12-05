@@ -26,7 +26,7 @@ const pages = (from: typeof site) =>
 
 describe('the pages site', () => {
   it('maps every exported file to one path', () => {
-    expect(Object.keys(site)).toHaveLength(files.filter((e) => e.isFile()).length + 2);
+    expect(Object.keys(site)).toHaveLength(files.filter((e) => e.isFile()).length + 3);
     expect(Object.keys(site)).toEqual(expect.arrayContaining(['/', '/blog', '/unsubscribe']));
   });
 
@@ -59,6 +59,11 @@ describe('the pages site', () => {
       ['/docs/*', to],
     ]);
     expect(prod['/docs/*']).toEqual({ redirect: 'https://docs.agentage.io/' });
+  });
+
+  it('sends /cli to the cli readme, not back to the docs host', () => {
+    const to = { redirect: 'https://github.com/agentage/cli' };
+    expect(prod['/cli']).toEqual(to);
   });
 
   it('keeps no host token in any text entry', () => {
