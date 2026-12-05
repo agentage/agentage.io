@@ -2,47 +2,18 @@
 // page, llms.txt, llms-full.txt, and the /docs.md mirror.
 import { docUrl } from '../docs/host-routing';
 
-export const MCP_ENDPOINT = 'memory.agentage.io/mcp';
+export const MCP_ENDPOINT = 'platform.agentage.io/mcp/memory';
 export const MCP_ENDPOINT_URL = `https://${MCP_ENDPOINT}`;
 
 // OAuth AS host the client opens on first connect (fixed service, same in every
 // environment - not derived from the landing site's FQDN).
 export const MCP_AUTH_ORIGIN = 'auth.agentage.io';
 
+// The old address is a live alias of the endpoint.
+export const MCP_LEGACY_NOTE = `The earlier address https://memory.agentage.io/mcp still works as an alias.`;
+
 export const MCP_AUTH_NOTE =
   'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser, no API key.';
-
-// --- REST API (v1) --------------------------------------------------------
-// Single source of truth for the REST endpoints (reads and writes) documented
-// at /docs/rest-api. Reuses the same OAuth token as the MCP server.
-export const REST_API_BASE_URL = 'https://api.agentage.io';
-export const REST_API_VERSION = 'v1';
-export const REST_RATE_LIMIT_PER_MIN = 60;
-export const REST_AUTH_NOTE =
-  'OAuth 2.1 bearer token - the same token issued when you connect any MCP client. No API key. memory:read gates reads, memory:write gates writes.';
-
-// The pre-rename noun still answers as a deprecated alias (RFC 8594 headers), not removed.
-export const REST_VAULTS_ALIAS_SUNSET = 'Sun, 08 Feb 2027 00:00:00 GMT';
-export const REST_VAULTS_ALIAS_NOTE = `\`/v1/vaults/*\` still resolves, as a deprecated alias of \`/v1/memories/*\`, sunsetting ${REST_VAULTS_ALIAS_SUNSET}. It is a path alias, not a shape-compat layer: responses already use the new memories field names. Every response on the alias carries \`Deprecation: true\`, \`Sunset: ${REST_VAULTS_ALIAS_SUNSET}\`, and \`Link: </v1/memories>; rel="successor-version"\`.`;
-
-// The 12 live routes under /v1/memories, for the compact llms-full.txt REST section.
-export const REST_LIVE_ENDPOINTS: ReadonlyArray<readonly [string, string]> = [
-  ['GET /v1/memories', 'List the memories your token can see.'],
-  ['POST /v1/memories', 'Create a memory. Idempotent on an existing name.'],
-  ['GET /v1/memories/{memory}', 'Memory stats: counts, size, rev, last activity.'],
-  ['DELETE /v1/memories/{memory}', 'Retire a memory (recoverable).'],
-  [
-    'GET /v1/memories/{memory}/notes',
-    'List notes and folders, paginated, filterable by folder/type/tags.',
-  ],
-  ['GET /v1/memories/{memory}/notes/{path}', 'Read one note: frontmatter + markdown body.'],
-  ['PUT /v1/memories/{memory}/notes/{path}', 'Create or replace a note.'],
-  ['PATCH /v1/memories/{memory}/notes/{path}', 'Edit a note: replace, append, or str_replace.'],
-  ['DELETE /v1/memories/{memory}/notes/{path}', 'Delete a note (recoverable).'],
-  ['GET /v1/memories/{memory}/search', 'Keyword search, ranked, snippets only.'],
-  ['GET /v1/memories/{memory}/export', 'Stream one memory as a cloneable git bundle.'],
-  ['GET /v1/memories/export', 'Stream every visible memory as one zip.'],
-];
 
 // --- CLI (@agentage/cli) --------------------------------------------------
 // Single source of truth for the CLI facts documented at /docs/cli.
@@ -62,12 +33,12 @@ export const TOOL_SCOPE_NOTE =
   'The memory tools run only when your request is about your notes - everyday questions like facts, math, or writing are answered normally, without touching your memory.';
 
 export const MCP_TOOLS: ReadonlyArray<readonly [string, string]> = [
-  ['memory__search', 'Find notes by keyword across the whole memory.'],
-  ['memory__read', 'Read a note by path.'],
-  ['memory__write', 'Create or replace a note.'],
-  ['memory__edit', 'Apply a targeted edit to a note.'],
-  ['memory__list', 'Browse the folder tree - subfolders with file counts, two levels deep.'],
-  ['memory__delete', 'Remove a note.'],
+  ['memory_search', 'Find notes by keyword across the whole memory.'],
+  ['memory_read', 'Read a note by path.'],
+  ['memory_write', 'Create or replace a note.'],
+  ['memory_edit', 'Apply a targeted edit to a note.'],
+  ['memory_list', 'Browse the folder tree - subfolders with file counts, two levels deep.'],
+  ['memory_delete', 'Remove a note.'],
 ];
 
 export const EXAMPLE_PROMPTS: ReadonlyArray<{
@@ -79,19 +50,19 @@ export const EXAMPLE_PROMPTS: ReadonlyArray<{
     prompt: 'Search my memory for "postgres" and read the top result.',
     outcome:
       'Ranks notes mentioning postgres by match count, then returns the top note in full (frontmatter + markdown body).',
-    tools: 'memory__search -> memory__read',
+    tools: 'memory_search -> memory_read',
   },
   {
     prompt: 'Save a note at projects/acme/stack.md: we use Postgres for full-text search.',
     outcome:
       'Creates (or fully replaces) that note. It persists server-side and is readable from every AI you connect to the same account.',
-    tools: 'memory__write',
+    tools: 'memory_write',
   },
   {
     prompt: 'List everything under projects/ and tag the roadmap note as launched.',
     outcome:
       'Shows the folder tree under projects/ (subfolders with file counts + notes), then shallow-merges a launched tag into the roadmap note frontmatter without rewriting the body.',
-    tools: 'memory__list -> memory__edit',
+    tools: 'memory_list -> memory_edit',
   },
 ];
 
@@ -219,10 +190,6 @@ export function getDocsMarkdown(docsBase: string): string {
 
   const limitations = LIMITATIONS.map((l) => `- ${l}`).join('\n');
 
-  const restEndpoints = REST_LIVE_ENDPOINTS.map(([sig, desc]) => `- \`${sig}\`: ${desc}`).join(
-    '\n'
-  );
-
   return `# Agentage Memory - Docs
 
 ${DOCS_INTRO}
@@ -230,6 +197,7 @@ ${DOCS_INTRO}
 ## Connect
 
 - MCP endpoint: \`${MCP_ENDPOINT_URL}\` (Streamable HTTP)
+- ${MCP_LEGACY_NOTE}
 - Auth: ${MCP_AUTH_NOTE}
 
 ${guides}
@@ -245,16 +213,6 @@ ${tools}
 ${examples}
 
 ${TOOL_SCOPE_NOTE}
-
-## REST API
-
-An HTTP surface at \`${REST_API_BASE_URL}\`, reads and writes over \`/v1/memories\`. Auth: ${REST_AUTH_NOTE} Rate limited to ${REST_RATE_LIMIT_PER_MIN} requests per minute per IP.
-
-${restEndpoints}
-
-${REST_VAULTS_ALIAS_NOTE}
-
-Full reference: ${docUrl(docsBase, 'rest-api')}
 
 ## Limitations
 

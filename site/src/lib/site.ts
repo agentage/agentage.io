@@ -5,22 +5,12 @@ import { links } from '@/lib/origins';
 // runtime env, so these are necessarily build-baked.
 export const SITE_URL = links(process.env.NEXT_PUBLIC_SITE_FQDN).site;
 
-// Public hosts for browser-side links/fetches (build-baked, same as SITE_URL): the
-// dashboard nav target and the backend API base (api.<fqdn>/api). The waitlist +
-// unsubscribe calls hit ${API_URL}/… cross-origin (backend CORS trusts the apex).
-export const API_URL = links(process.env.NEXT_PUBLIC_SITE_FQDN).api;
+// Dashboard nav target (build-baked, same as SITE_URL).
 export const DASHBOARD_URL = links(process.env.NEXT_PUBLIC_SITE_FQDN).dashboard;
 
 // Docs base for canonical/OG/JSON-LD. Its own host in prod (docs.<fqdn>, served by
 // this same container), the site's /docs path locally - so docUrl() works on both.
 export const DOCS_URL = links(process.env.NEXT_PUBLIC_SITE_FQDN).docs;
-
-export function errorReportEndpoint(apiUrl: string): string {
-  return `${apiUrl.replace(/\/+$/, '')}/errors/report`;
-}
-
-// Browser error collector on the backend - same build-baked host as the waitlist calls.
-export const ERROR_REPORT_URL = errorReportEndpoint(API_URL);
 
 // The MCP catalog is its own host (catalog.<fqdn>) under /mcp. No `catalog` origin
 // in shared links() yet, so derive it from the apex - build-baked per environment,

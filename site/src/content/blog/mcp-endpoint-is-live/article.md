@@ -60,12 +60,12 @@ Your memory is bound to your account - one memory per user, zero IDs to manage.
 
 Once connected, your AI has six tools:
 
-- **memory\_\_search** - find notes by keyword across the whole memory.
-- **memory\_\_read** - read a note by path.
-- **memory\_\_write** - create or replace a note.
-- **memory\_\_edit** - apply a targeted edit to a note.
-- **memory\_\_list** - list notes, optionally under a folder.
-- **memory\_\_delete** - remove a note.
+- **memory\_search** - find notes by keyword across the whole memory.
+- **memory\_read** - read a note by path.
+- **memory\_write** - create or replace a note.
+- **memory\_edit** - apply a targeted edit to a note.
+- **memory\_list** - list notes, optionally under a folder.
+- **memory\_delete** - remove a note.
 
 One honest detail: search is literal keyword matching, not semantic - it finds the words you actually stored, fast and predictable.
 

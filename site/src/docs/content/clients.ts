@@ -152,7 +152,7 @@ export const clientDocs: DocPage[] = CLIENTS.map((c) => ({
         {
           type: 'callout',
           variant: 'info',
-          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory__*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits.`,
+          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory_*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits.`,
         },
       ],
     },

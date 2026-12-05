@@ -4,6 +4,7 @@ import { docPages } from '../../docs/registry';
 import { docMdUrl, docUrl } from '../../docs/host-routing';
 import {
   MCP_AUTH_NOTE,
+  MCP_LEGACY_NOTE,
   MCP_ENDPOINT_URL,
   MCP_TOOLS,
   CLAUDE_CODE_COMMAND,
@@ -38,6 +39,7 @@ ${SITE_NAME} is the shared memory layer for AI tools. The canonical store is you
 ## Connect
 
 - MCP endpoint: ${MCP_ENDPOINT_URL} (Streamable HTTP)
+- ${MCP_LEGACY_NOTE}
 - Auth: ${MCP_AUTH_NOTE}
 - Claude Code: \`${CLAUDE_CODE_COMMAND}\`
 - Other clients (Claude, ChatGPT, VS Code): add a custom connector pointing at the endpoint; see [Docs](${docUrl(DOCS, '')}).
@@ -45,7 +47,7 @@ ${SITE_NAME} is the shared memory layer for AI tools. The canonical store is you
 ${tools}
 
 ## Docs
-- [Setup & MCP tools](${docUrl(DOCS, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory__* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(DOCS, '')})
+- [Setup & MCP tools](${docUrl(DOCS, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory_* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(DOCS, '')})
 
 Per-page Markdown mirrors (append .md to any docs URL):
 ${docPagesMd}
